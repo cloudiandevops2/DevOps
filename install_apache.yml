@@ -1,0 +1,5 @@
+- name: Setup a sample website on Linux Servers
+  hosts: env_dev
+  become: true
+  roles:
+    - webapp
