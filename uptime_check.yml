@@ -1,0 +1,7 @@
+- name: Configure EC2 instances
+  hosts: env_prod
+  become: yes
+  tasks:
+    - name: Check uptime
+      command: uptime
+
