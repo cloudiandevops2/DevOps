@@ -1,0 +1,39 @@
+- name: test play
+  hosts: awsami
+  become: true
+  gather_facts: yes
+  tasks:
+    - name: Installing httpd on AWSAMI  # sudo yum install httpd -y
+      yum:
+        name: '{{ item }}'
+        state: present
+      loop:
+        - httpd
+        - git
+        - maven
+        - tree
+      when: ansible_facts['distribution'] == "Amazon" and
+            ansible_facts['distribution_major_version'] == "2023" 
+    - name: Installing apache2 on Ubuntu
+      apt:
+        name: '{{ item }}'
+        state: present
+      loop:
+        - apache2
+        - git
+        - tree
+      when: ansible_distribution == "Ubuntu" and
+            ansible_distribution_version == "22.04"
+    - name: Start httpd on AWS AMI
+      service:
+        name: httpd
+        state: started
+        enabled: true
+      when: ansible_distribution == "Amazon"
+    - name: start Apache2 on Ubuntu
+      service:
+        name: apache2
+        state: started
+        enabled: true
+      when: ansible_distribution == "Ubuntu"
+      
