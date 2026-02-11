@@ -6,6 +6,8 @@ Create PV + PVC and mount into nginx → verify persistence after pod restart
 
 Taint a node and deploy pod using tolerations
 
+Understand the difference b/w nodeSelector vs NodeAffinity vs Taint and Tolerations 
+
 Debug failing pods:
 
     - ImagePullBackOff
